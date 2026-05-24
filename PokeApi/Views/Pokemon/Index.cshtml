@@ -1,0 +1,65 @@
+﻿@model PokeApi.Models.Pokemon
+
+@{
+    ViewBag.Title = "Buscador Pokémon";
+}
+
+<div class="container text-center" style="margin-top: 30px;">
+    <h2 class="text-primary"><i class="glyphicon glyphicon-flash"></i> Taller Semana 6</h2>
+    <p class="text-muted">Busca un Pokémon por su nombre o por su número de Pokédex</p>
+
+    <div class="row" style="margin-bottom: 30px;">
+        <div class="col-md-6 col-md-offset-3">
+            @using (Html.BeginForm("Index", "Pokemon", FormMethod.Get, new { @class = "form-inline" }))
+            {
+                <div class="form-group" style="width: 70%;">
+                    <input type="text" name="buscarPokemon" class="form-control" placeholder="Ej: charizard, lucario o 25" style="width: 100%; max-width: 100%;" />
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="glyphicon glyphicon-search"></i> Buscar</button>
+            }
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger col-md-6 col-md-offset-3">
+            @ViewBag.Error
+        </div>
+    }
+
+    @if (Model != null)
+    {
+        <div class="row">
+            <div class="col-md-4 col-md-offset-4">
+                <div class="panel panel-default" style="box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px;">
+                    <div class="panel-heading" style="background-color: #f8f9fa; border-radius: 10px 10px 0 0;">
+                        <h3 class="panel-title text-capitalize" style="font-weight: bold; font-size: 22px;">
+                            #@Model.Id - @Model.Nombre
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        @if (Model.Sprites != null && !string.IsNullOrEmpty(Model.Sprites.ImagenUrl))
+                        {
+                            <img src="@Model.Sprites.ImagenUrl" alt="@Model.Nombre" style="width: 150px; height: 150px;" />
+                        }
+                        else
+                        {
+                            <div class="text-muted" style="margin: 20px;">Sin imagen disponible</div>
+                        }
+
+                        <table class="table table-striped" style="margin-top: 15px;">
+                            <tr>
+                                <td><strong>Altura:</strong></td>
+                                <td>@(Model.Altura / 10.0) m</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Peso:</strong></td>
+                                <td>@(Model.Peso / 10.0) kg</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
